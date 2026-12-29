@@ -9,9 +9,9 @@ import net.modificationstation.stationapi.api.recipe.CraftingRegistry;
 import net.newfrontiercraft.nfc.events.init.BlockListener;
 import net.newfrontiercraft.nfc.events.init.ItemListener;
 import net.newfrontiercraft.nfc.registry.CropFarmHarvestingRegistry;
-import net.newfrontiercraft.nfc.utils.ChanceDrop;
-import net.newfrontiercraft.nfc.utils.ExtendedHarvestingResult;
-import net.newfrontiercraft.nfc.utils.ItemMeta;
+import net.newfrontiercraft.nfc.utils.data.recipe.ChanceDrop;
+import net.newfrontiercraft.nfc.utils.data.recipe.ItemMeta;
+import net.newfrontiercraft.nfc.utils.data.recipe.farm.ExtendedHarvestingResult;
 
 public class NFCRecipes {
 
