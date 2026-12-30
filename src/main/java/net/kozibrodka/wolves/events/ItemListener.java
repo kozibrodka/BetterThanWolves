@@ -66,7 +66,7 @@ public class ItemListener {
     public static Item broadHeadArrow;
     public static Item coalDust;
     public static Item soulFilter;
-    public static Item nothing;
+    public static Item nothing;  //TODO check if can be removed - ami recipes for sure.
     public static Item steelMinecart;
     public static WickerWeavingItem wickerWeaving;
     public static LazyItemTemplate wickerSheet;

@@ -89,7 +89,7 @@ public class WindMillEntity extends Entity implements EntitySpawnDataProvider
     {
         dataTracker.startTracking(16, (byte) 0); //Facing
         dataTracker.startTracking(17, (int) 0); //Rotation
-        dataTracker.startTracking(20, (byte) 0); //BLADE COLOR 0
+        dataTracker.startTracking(20, (byte) 0); //BLADE COLOR 0 //TODO Czy dataTracker synchronizuje cały czas? przy updatePeriod = Integer.MAX_VALUE??
         dataTracker.startTracking(21, (byte) 0); //BLADE COLOR 1
         dataTracker.startTracking(22, (byte) 0); //BLADE COLOR 2
         dataTracker.startTracking(23, (byte) 0); //BLADE COLOR 3
