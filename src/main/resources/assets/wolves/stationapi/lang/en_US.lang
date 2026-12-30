@@ -142,3 +142,4 @@ description.@.wicker_sheet=Created by weaving the "Wicker Weaving" item for long
 description.@.wicker_weaving=Turns into "Wicker Sheet" if used long enough. A durability bar will go down until the wicker is fully woven. Only obtainable if "Wicker Weaving" config option is enabled.
 
 multiblock.wolves.automatic_anvil=Automatic Anvil
+multiblock.wolves.crucible_hardening=Crucible Hardening

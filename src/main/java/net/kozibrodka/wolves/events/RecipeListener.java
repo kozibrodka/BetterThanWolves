@@ -3,19 +3,7 @@ package net.kozibrodka.wolves.events;
 import net.glasslauncher.mods.alwaysmoreitems.recipe.multiblock.BlockPatternEntry;
 import net.glasslauncher.mods.alwaysmoreitems.registry.multiblock.MultiBlockRecipeRegistry;
 import net.kozibrodka.wolves.compat.nfc.NFCRecipes;
-import net.kozibrodka.wolves.recipe.AnvilCraftingManager;
-import net.kozibrodka.wolves.recipe.CauldronCraftingManager;
-import net.kozibrodka.wolves.recipe.CrucibleCraftingManager;
-import net.kozibrodka.wolves.recipe.HopperPurifyingRecipeRegistry;
-import net.kozibrodka.wolves.recipe.MillingRecipeRegistry;
-import net.kozibrodka.wolves.recipe.SawingRecipeRegistry;
-import net.kozibrodka.wolves.recipe.StokedCauldronCraftingManager;
-import net.kozibrodka.wolves.recipe.TurntableByproduct;
-import net.kozibrodka.wolves.recipe.TurntableInput;
-import net.kozibrodka.wolves.recipe.TurntableOutput;
-import net.kozibrodka.wolves.recipe.TurntableRecipe;
-import net.kozibrodka.wolves.recipe.TurntableRecipeRegistry;
-import net.kozibrodka.wolves.recipe.TurntableResult;
+import net.kozibrodka.wolves.recipe.*;
 import net.kozibrodka.wolves.utils.BetterThanWolves;
 import net.mine_diver.unsafeevents.listener.EventListener;
 import net.minecraft.block.Block;
@@ -615,6 +603,33 @@ public class RecipeListener {
         if(ConfigListener.wolvesGlass.content.autoanvil_blocks) {
             MultiBlockRecipeRegistry.INSTANCE.addMultiblockRecipe(Identifier.of(NAMESPACE, "automatic_anvil"), automaticAnvilDescription, automaticAnvilLayers, automaticAnvilPatterns);
         }
+
+        String[][] crucibleHardeningLayers = new String[][] {
+                new String[]{" h ", "   "},
+                new String[]{" f ", " s "},
+                new String[]{" b ", "   "},
+                new String[]{"bcb", " b "},
+                new String[]{" b ", "   "},
+
+        };
+        List<BlockPatternEntry> crucibleHardeningPatterns = List.of(
+                new BlockPatternEntry('b', Block.BRICKS.getDefaultState(), 0, new ItemStack(Block.BRICKS.asItem())),
+                new BlockPatternEntry('c', BlockListener.unfiredPottery.getDefaultState(), 0, new ItemStack(BlockListener.unfiredPottery.asItem())),
+                new BlockPatternEntry('f', BlockListener.stokedFire.getDefaultState(), 0, new ItemStack(BlockListener.stokedFire.asItem())),
+                new BlockPatternEntry('h', BlockListener.hibachi.getDefaultState(), 0, new ItemStack(BlockListener.hibachi.asItem())),
+                new BlockPatternEntry('s', BlockListener.bellows.getDefaultState(), 0, new ItemStack(BlockListener.bellows.asItem()))
+        );
+        List<Object> crucibleHardeningDescription = new ArrayList<>() {
+            {
+                this.add("Crucible hardening");
+                this.add("An unfired crucible must be put");
+                this.add("inside a brick structure and heated");
+                this.add("with a stoked flame. It will gradually");
+                this.add("harden until it is done and pop");
+                this.add("out as an item.");
+            }
+        };
+        MultiBlockRecipeRegistry.INSTANCE.addMultiblockRecipe(Identifier.of(NAMESPACE, "crucible_hardening"), crucibleHardeningDescription, crucibleHardeningLayers, crucibleHardeningPatterns);
     }
 
     private static void addCrucibleRecipes() {
