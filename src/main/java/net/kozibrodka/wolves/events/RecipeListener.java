@@ -630,6 +630,60 @@ public class RecipeListener {
             }
         };
         MultiBlockRecipeRegistry.INSTANCE.addMultiblockRecipe(Identifier.of(NAMESPACE, "crucible_hardening"), crucibleHardeningDescription, crucibleHardeningLayers, crucibleHardeningPatterns);
+
+        String[][] planterHardeningLayers = new String[][] {
+                new String[]{" h ", "   "},
+                new String[]{" f ", " s "},
+                new String[]{" b ", "   "},
+                new String[]{"bcb", " b "},
+                new String[]{" b ", "   "},
+
+        };
+        List<BlockPatternEntry> planterHardeningPatterns = List.of(
+                new BlockPatternEntry('b', Block.BRICKS.getDefaultState(), 0, new ItemStack(Block.BRICKS.asItem())),
+                new BlockPatternEntry('c', BlockListener.unfiredPottery.getDefaultState(), 1, new ItemStack(BlockListener.unfiredPottery.asItem(), 1, 1)),
+                new BlockPatternEntry('f', BlockListener.stokedFire.getDefaultState(), 0, new ItemStack(BlockListener.stokedFire.asItem())),
+                new BlockPatternEntry('h', BlockListener.hibachi.getDefaultState(), 0, new ItemStack(BlockListener.hibachi.asItem())),
+                new BlockPatternEntry('s', BlockListener.bellows.getDefaultState(), 0, new ItemStack(BlockListener.bellows.asItem()))
+        );
+        List<Object> planterHardeningDescription = new ArrayList<>() {
+            {
+                this.add("Planter hardening");
+                this.add("An unfired planter must be put");
+                this.add("inside a brick structure and heated");
+                this.add("with a stoked flame. It will gradually");
+                this.add("harden until it is done and pop");
+                this.add("out as an item.");
+            }
+        };
+        MultiBlockRecipeRegistry.INSTANCE.addMultiblockRecipe(Identifier.of(NAMESPACE, "planter_hardening"), planterHardeningDescription, planterHardeningLayers, planterHardeningPatterns);
+
+        String[][] vaseHardeningLayers = new String[][] {
+                new String[]{" h ", "   "},
+                new String[]{" f ", " s "},
+                new String[]{" b ", "   "},
+                new String[]{"bcb", " b "},
+                new String[]{" b ", "   "},
+
+        };
+        List<BlockPatternEntry> vaseHardeningPatterns = List.of(
+                new BlockPatternEntry('b', Block.BRICKS.getDefaultState(), 0, new ItemStack(Block.BRICKS.asItem())),
+                new BlockPatternEntry('c', BlockListener.unfiredPottery.getDefaultState(), 2, new ItemStack(BlockListener.unfiredPottery.asItem(), 1, 2)),
+                new BlockPatternEntry('f', BlockListener.stokedFire.getDefaultState(), 0, new ItemStack(BlockListener.stokedFire.asItem())),
+                new BlockPatternEntry('h', BlockListener.hibachi.getDefaultState(), 0, new ItemStack(BlockListener.hibachi.asItem())),
+                new BlockPatternEntry('s', BlockListener.bellows.getDefaultState(), 0, new ItemStack(BlockListener.bellows.asItem()))
+        );
+        List<Object> vaseHardeningDescription = new ArrayList<>() {
+            {
+                this.add("Vase hardening");
+                this.add("An unfired vase must be put");
+                this.add("inside a brick structure and heated");
+                this.add("with a stoked flame. It will gradually");
+                this.add("harden until it is done and pop");
+                this.add("out as an item.");
+            }
+        };
+        MultiBlockRecipeRegistry.INSTANCE.addMultiblockRecipe(Identifier.of(NAMESPACE, "vase_hardening"), vaseHardeningDescription, vaseHardeningLayers, vaseHardeningPatterns);
     }
 
     private static void addCrucibleRecipes() {
