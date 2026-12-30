@@ -73,5 +73,10 @@ public class WolvesProbeInfoProvider implements IProbeInfoProvider {
             probeInfo.text("Switch Setting: " + turntable.switchSetting + " (" + turntable.getTicksToRotate() + " ticks per rotation)");
             probeInfo.progress(turntable.rotationCount, turntable.getTicksToRotate(), probeInfo.defaultProgressStyle().suffix(" ticks since rotation"));
         }
+
+        // Clay firing
+        if (block instanceof UnfiredPotteryBlock && world.getBlockEntity(pos.x, pos.y, pos.z) instanceof UnfiredPotteryBlockEntity unfiredPottery && unfiredPottery.isCooking()) {
+            probeInfo.progress(Math.min(130, unfiredPottery.firingProgress), 130, probeInfo.defaultProgressStyle().prefix("Firing progress: "));
+        }
     }
 }

@@ -14,23 +14,26 @@ import net.minecraft.nbt.NbtCompound;
 
 public class UnfiredPotteryBlockEntity extends BlockEntity {
 
+    public int firingProgress;
+    private int stateUpdateTimer;
+
     public UnfiredPotteryBlockEntity() {
-        m_iCookStateCount = 0;
-        m_iStateUpdateTickCount = 0;
+        firingProgress = 0;
+        stateUpdateTimer = 0;
     }
 
     @Override
     public void readNbt(NbtCompound nbttagcompound) {
         super.readNbt(nbttagcompound);
-        m_iCookStateCount = nbttagcompound.getInt("m_iCookStateUpdateCount");
-        m_iStateUpdateTickCount = nbttagcompound.getInt("m_iStateUpdateTickCount");
+        firingProgress = nbttagcompound.getInt("m_iCookStateUpdateCount");
+        stateUpdateTimer = nbttagcompound.getInt("m_iStateUpdateTickCount");
     }
 
     @Override
     public void writeNbt(NbtCompound nbttagcompound) {
         super.writeNbt(nbttagcompound);
-        nbttagcompound.putInt("m_iCookStateUpdateCount", m_iCookStateCount);
-        nbttagcompound.putInt("m_iStateUpdateTickCount", m_iStateUpdateTickCount);
+        nbttagcompound.putInt("m_iCookStateUpdateCount", firingProgress);
+        nbttagcompound.putInt("m_iStateUpdateTickCount", stateUpdateTimer);
     }
 
     @Override
@@ -38,24 +41,24 @@ public class UnfiredPotteryBlockEntity extends BlockEntity {
         if (world.isRemote) {
             return;
         }
-        m_iStateUpdateTickCount++;
-        if (m_iStateUpdateTickCount >= 20) {
+        stateUpdateTimer++;
+        if (stateUpdateTimer >= 20) {
             if (IsInFiredKiln()) {
-                if (m_iCookStateCount == 0) {
+                if (firingProgress == 0) {
                     world.setBlocksDirty(x, y, z, x, y, z);
                 }
-                m_iCookStateCount += GetFireFactor();
-                if (m_iCookStateCount >= 130) {
+                firingProgress += GetFireFactor();
+                if (firingProgress >= 130) {
                     int iTargetid = world.getBlockId(x, y, z);
                     Block targetBlock = Block.BLOCKS[iTargetid];
                     ((UnfiredPotteryBlock) targetBlock).Cook(world, x, y, z);
                     return;
                 }
-            } else if (m_iCookStateCount != 0) {
-                m_iCookStateCount = 0;
+            } else if (firingProgress != 0) {
+                firingProgress = 0;
                 world.setBlocksDirty(x, y, z, x, y, z);
             }
-            m_iStateUpdateTickCount = 0;
+            stateUpdateTimer = 0;
         }
     }
 
@@ -97,14 +100,12 @@ public class UnfiredPotteryBlockEntity extends BlockEntity {
         return fireFactor;
     }
 
-    public boolean IsCooking() {
-        return m_iCookStateCount != 0;
+    public boolean isCooking() {
+        return firingProgress != 0;
     }
 
     private final int m_iTicksPerStateUpdate = 20;
     private final int iPrimaryFireFactor = 5;
     private final int iSecondaryFireFactor = 1;
     private final int iCookStateCountToCook = 130;
-    private int m_iCookStateCount;
-    private int m_iStateUpdateTickCount;
 }

@@ -5,7 +5,6 @@ import net.fabricmc.api.EnvType;
 import net.fabricmc.api.EnvironmentInterface;
 import net.kozibrodka.wolves.block.entity.UnfiredPotteryBlockEntity;
 import net.kozibrodka.wolves.events.BlockListener;
-import net.kozibrodka.wolves.events.TextureListener;
 import net.kozibrodka.wolves.itemblocks.UnfiredPotteryBlockItem;
 import net.kozibrodka.wolves.utils.CustomBlockRendering;
 import net.kozibrodka.wolves.utils.RotatableBlock;
@@ -169,7 +168,7 @@ public class UnfiredPotteryBlock extends TemplateBlockWithEntity
         updateBoundingBox(tileView, x, y, z);
         UnfiredPotteryBlockEntity fctileentityunfiredpottery = (UnfiredPotteryBlockEntity) tileView.getBlockEntity(x, y, z);
         int l = 72; //TextureListener.unfiredpottery
-        if (fctileentityunfiredpottery != null && fctileentityunfiredpottery.IsCooking()) {
+        if (fctileentityunfiredpottery != null && fctileentityunfiredpottery.isCooking()) {
             l = 19; // TextureListener.unfiredpottery_cook
         }
         int i1 = tileView.getBlockMeta(x, y, z);
