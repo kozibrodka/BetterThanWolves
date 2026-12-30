@@ -70,9 +70,8 @@ public class WolvesProbeInfoProvider implements IProbeInfoProvider {
 
         // Turntable
         if (block instanceof TurntableBlock && world.getBlockEntity(pos.x, pos.y, pos.z) instanceof TurntableBlockEntity turntable) {
-            // Have fun Atilist, I have no idea what im doing here
-//            probeInfo.text("Switch Setting: " + turntable.switchSetting);
-//            probeInfo.text("Rotation Count: " + turntable.craftingRotationCount);
+            probeInfo.text("Switch Setting: " + turntable.switchSetting + " (" + turntable.getTicksToRotate() + " ticks per rotation)");
+            probeInfo.progress(turntable.rotationCount, turntable.getTicksToRotate(), probeInfo.defaultProgressStyle().suffix(" ticks since rotation"));
         }
     }
 }

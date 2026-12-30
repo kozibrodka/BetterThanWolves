@@ -5,13 +5,9 @@
 
 package net.kozibrodka.wolves.block.entity;
 
-import net.fabricmc.api.EnvType;
-import net.fabricmc.api.Environment;
-import net.fabricmc.loader.FabricLoader;
 import net.kozibrodka.wolves.block.TurntableBlock;
 import net.kozibrodka.wolves.events.BlockListener;
 import net.kozibrodka.wolves.events.ItemListener;
-import net.kozibrodka.wolves.network.SoundPacket;
 import net.kozibrodka.wolves.recipe.*;
 import net.kozibrodka.wolves.utils.*;
 import net.minecraft.block.Block;
@@ -19,13 +15,8 @@ import net.minecraft.block.PistonBlock;
 import net.minecraft.block.RailBlock;
 import net.minecraft.block.StairsBlock;
 import net.minecraft.block.entity.BlockEntity;
-import net.minecraft.entity.player.ServerPlayerEntity;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NbtCompound;
-import net.minecraft.world.World;
-import net.modificationstation.stationapi.api.network.packet.PacketHelper;
-
-import java.util.List;
 
 
 // Referenced classes of package net.minecraft.src:
@@ -38,7 +29,7 @@ import java.util.List;
 
 public class TurntableBlockEntity extends BlockEntity {
 
-    private int rotationCount;
+    public int rotationCount;
     public int switchSetting;
     public int craftingRotationCount;
     private static final int[] TICKS_TO_ROTATE = {
@@ -80,7 +71,7 @@ public class TurntableBlockEntity extends BlockEntity {
         }
         if (((TurntableBlock) BlockListener.turntable).IsBlockMechanicalOn(world, x, y, z)) {
             rotationCount++;
-            if (rotationCount >= GetTicksToRotate()) {
+            if (rotationCount >= getTicksToRotate()) {
                 rotateTurntable();
                 rotationCount = 0;
             }
@@ -89,7 +80,7 @@ public class TurntableBlockEntity extends BlockEntity {
         }
     }
 
-    private int GetTicksToRotate() {
+    public int getTicksToRotate() {
         return TICKS_TO_ROTATE[switchSetting];
     }
 
