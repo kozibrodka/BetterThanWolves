@@ -44,6 +44,8 @@ done:
 
 TODO na teraz
 
+- Crucible Szybkość palenia??? wtf czemu tak szybko, zobacz inne też bo coś namieszane
+- Crucible to jest DUPE praktycznie z uszkodzonego kilofa 3 żelaza zawsze, zupełnie inaczej powinno to funkcjonować. (opcjonalnie)
 - Steel Minecart szybszy
 - Anvil SoundGroup
 

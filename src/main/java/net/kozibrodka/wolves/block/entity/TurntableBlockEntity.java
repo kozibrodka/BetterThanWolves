@@ -180,13 +180,13 @@ public class TurntableBlockEntity extends BlockEntity {
             return;
         }
         craftingRotationCount = 0;
-        if (turntableOutput.block() != Block.LOCKED_CHEST) {
+        if (turntableOutput.block() != Block.LOCKED_CHEST) { //TODO check if nulls will be fine
             world.setBlock(x, y, z, turntableOutput.block().id, turntableOutput.blockMeta());
         } else {
             world.setBlock(x, y, z, 0);
         }
         world.setBlocksDirty(x, y, z, x, y, z);
-        if (turntableByproduct.item() != ItemListener.nothing) {
+        if (turntableByproduct.item() != ItemListener.nothing) { //TODO check if nulls will be fine
             UnsortedUtils.ejectStackWithRandomOffset(world, x, y + 1, z, new ItemStack(turntableByproduct.item(), turntableByproduct.itemCount()));
         }
     }
